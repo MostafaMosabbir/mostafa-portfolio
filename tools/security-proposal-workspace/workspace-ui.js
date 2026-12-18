@@ -11,7 +11,7 @@
   const viewButtons = [...root.querySelectorAll('[data-workspace-mode]')];
   const views = [...root.querySelectorAll('[data-workspace-view]')];
   function showMode(mode) {
-    if (mode !== 'sample' && mode !== 'build') return;
+    if (!['sample','build','gaps'].includes(mode)) return;
     for (const button of viewButtons) button.setAttribute('aria-pressed', String(button.dataset.workspaceMode === mode));
     for (const view of views) view.hidden = view.dataset.workspaceView !== mode;
   }
@@ -885,7 +885,24 @@
   renderRecords();
   renderComparison();
   const params = new URLSearchParams(location.search);
-  const initialMode = params.get('view') === 'build' ? 'build' : 'sample';
+  const initialMode = ['build','sample','gaps'].includes(params.get('view')) ? params.get('view') : 'gaps';
+  window.IndustryReview.mount(document.getElementById('industry-review'), {
+    download,
+    openPlan(draft) {
+      const replacement = parseWorkspace(draft);
+      const review = evaluateWorkspace(replacement.data, replacement.asOf, replacement.maxAge);
+      if ((unsaved || hasLoadedWorkspace || baseline) &&
+          !window.confirm('Replace your open assessment and comparison with this draft? Cancel to save your existing work first.')) return;
+      replaceWorkspace(replacement, false);
+      unsaved = true;
+      fullSample.open = false;
+      for (const list of Object.values(lists)) list.closest('details').open = false;
+      fileStatus.textContent = 'Imported open items from your gap review. Coverage and evidence still need a human review.';
+      showMode('build');
+      showReview(review);
+      actionPlanPanel.focus();
+    }
+  });
   showMode(initialMode);
   document.getElementById('initial-status').hidden = true;
   root.hidden = false;

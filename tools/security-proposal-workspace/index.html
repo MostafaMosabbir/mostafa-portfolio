@@ -12,7 +12,9 @@
   <script src="security-engine.js?v=backup-notes-1" defer></script>
   <script src="fictional-sample.js?v=action-plan-1" defer></script>
   <script src="action-plan-ui.js?v=action-plan-1" defer></script>
-  <script src="workspace-ui.js?v=action-plan-1" defer></script>
+  <link rel="stylesheet" href="industry-review.css">
+  <script src="industry-review.js" defer></script>
+  <script src="workspace-ui.js?v=industry-1" defer></script>
   <script src="guided-sample.js?v=guided-1" defer></script>
   <script src="workspace-geometry.js" defer></script>
 </head>
@@ -34,14 +36,16 @@
     <p class="back"><a href="../../index.html#tools">← Back to Tools</a></p>
     <div class="workspace-intro">
       <h1>Security Proposal Workspace</h1>
-      <p>See whether your records support what you plan to say in a security proposal.</p>
+      <p>Find gaps in your security practices or review the evidence behind a proposal.</p>
     </div>
     <p id="initial-status">This workspace needs JavaScript to load in your browser.</p>
     <div id="workspace" hidden>
       <div class="workspace-views" role="group" aria-label="Workspace view">
+        <button type="button" data-workspace-mode="gaps" aria-pressed="false" aria-controls="industry-review">Find security gaps</button>
         <button type="button" data-workspace-mode="sample" aria-pressed="true" aria-controls="guided-sample">Try a sample</button>
         <button type="button" data-workspace-mode="build" aria-pressed="false" aria-controls="assessment-editor">Build an assessment</button>
       </div>
+      <section id="industry-review" data-workspace-view="gaps" aria-label="Industry security review" hidden></section>
       <section class="guided-sample" id="guided-sample" data-workspace-view="sample" aria-labelledby="guided-sample-title" hidden>
         <h2 id="guided-sample-title">Try the fictional sample</h2>
         <p>Help a fictional marketing agency decide which security claims it can support. Choose an example and see how one change affects the findings.</p>

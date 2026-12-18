@@ -123,6 +123,8 @@ tools/security-proposal-workspace/action-plan-ui.js
 tools/security-proposal-workspace/fictional-sample.js
 tools/security-proposal-workspace/guided-sample.js
 tools/security-proposal-workspace/index.html
+tools/security-proposal-workspace/industry-review.css
+tools/security-proposal-workspace/industry-review.js
 tools/security-proposal-workspace/security-engine.js
 tools/security-proposal-workspace/workspace-geometry.js
 tools/security-proposal-workspace/workspace-ui.js
