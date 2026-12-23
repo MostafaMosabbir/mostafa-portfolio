@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
-  "catalogVersion": "2026.12.22",
-  "catalogReleased": "2026-12-22T17:44:22.387Z",
-  "catalogCount": 1863,
+  "catalogVersion": "2026.12.23",
+  "catalogReleased": "2026-12-23T17:48:01.4745Z",
+  "catalogCount": 1867,
   "measure": "CISA catalog additions by month, not attacks or all vulnerabilities",
   "source": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
   "months": [
@@ -17,6 +17,6 @@
     {"month":"2026-09","count":43},
     {"month":"2026-10","count":36},
     {"month":"2026-11","count":44},
-    {"month":"2026-12","count":53}
+    {"month":"2026-12","count":57}
   ]
 }
